@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Free Google Ads Audit Checklist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aileron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Aileron', 'Raleway', Arial, sans-serif;
+            line-height: 1.6;
+            color: #202732;
+            background-color: #f5f5f5;
+        }
+        .email-wrapper {
+            background-color: #f5f5f5;
+            padding: 20px 0;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        .accent-bar {
+            height: 4px;
+            background-color: #5BBFA7;
+        }
+        .header {
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            width: 40px;
+            height: 40px;
+            display: block;
+        }
+        .logo-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #202732;
+            letter-spacing: 0.5px;
+        }
+        .series-label {
+            font-size: 12px;
+            color: #999;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .bonus-badge {
+            text-align: center;
+            padding: 20px 40px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .bonus-badge-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #5BBFA7;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .hero {
+            background: linear-gradient(135deg, #202732 0%, #1a2420 100%);
+            padding: 60px 40px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .hero-gift-emoji {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        .hero-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            color: #ffffff;
+        }
+        .hero-subtitle {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #202732;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #5BBFA7;
+        }
+        .opening-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 0;
+        }
+        .step-group {
+            margin-bottom: 32px;
+            background-color: #f9f9f9;
+            padding: 24px;
+            border-left: 4px solid #5BBFA7;
+            border-radius: 4px;
+        }
+        .step-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #5BBFA7;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        .checkbox-item {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .checkbox-item:last-child {
+            margin-bottom: 0;
+        }
+        .checkbox-item::before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: #5BBFA7;
+            font-weight: 600;
+        }
+        .by-numbers {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            border: 2px solid #5BBFA7;
+            border-radius: 8px;
+            padding: 32px 24px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .by-numbers-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #202732;
+            margin-bottom: 24px;
+        }
+        .stat {
+            margin-bottom: 16px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .stat-number {
+            color: #5BBFA7;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .stat:last-child {
+            margin-bottom: 0;
+        }
+        .cta-section {
+            background-color: #f9f9f9;
+            padding: 32px 24px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .cta-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #202732;
+            margin-bottom: 16px;
+        }
+        .cta-body {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 24px;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: #ffffff;
+            padding: 18px 48px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 16px;
+            transition: background-color 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .cta-button:hover {
+            background-color: #4a9f8f;
+        }
+        .cta-subtext {
+            font-size: 13px;
+            color: #666;
+            font-style: italic;
+        }
+        .thank-you {
+            background-color: #f9f9f9;
+            padding: 24px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 0;
+        }
+        .thank-you-text {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #555;
+        }
+        .footer {
+            background-color: #202732;
+            color: #ccc;
+            padding: 40px;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+        .footer-logo {
+            width: 32px;
+            height: 32px;
+            display: inline-block;
+        }
+        .footer-company {
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+        .footer-link {
+            color: #5BBFA7;
+            text-decoration: none;
+        }
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+        .divider {
+            height: 1px;
+            background-color: #ddd;
+            margin: 24px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="email-container">
+            <!-- Accent Bar -->
+            <div class="accent-bar"></div>
+
+            <!-- Header -->
+            <div class="header">
+                <div class="logo-container">
+                    <img src="images/glasshouse-mark-dark.png" alt="Glasshouse" width="40" height="40" class="logo" style="width:40px;height:40px;display:block;border-radius:4px;">
+                    <div>
+                        <div class="logo-text">GLASSHOUSE</div>
+                        <div class="series-label">Agency</div>
+                    </div>
+                </div>
+                <div style="text-align: right; font-size: 12px; font-weight: 600; color: #5BBFA7; letter-spacing: 0.5px; text-transform: uppercase;">
+                    Google Ads Audit Series
+                </div>
+            </div>
+
+            <!-- Bonus Badge -->
+            <div class="bonus-badge">
+                <div class="bonus-badge-text">🎁 BONUS EMAIL</div>
+            </div>
+
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-gift-emoji">🎁</div>
+                <h1 class="hero-title">Your Free Google Ads Audit Checklist</h1>
+                <p class="hero-subtitle">Everything you need to audit and optimize your Google Ads account in one place. Bookmark this email or print it out.</p>
+            </div>
+
+            <!-- Main Content -->
+            <div class="content">
+                <!-- Opening Section -->
+                <div class="section">
+                    <p class="opening-text">Congratulations — you've made it through all 7 steps of our Google Ads Audit Series!</p>
+                    <p class="opening-text" style="margin-top: 16px;">To make it easy to put everything into action, we've compiled the complete checklist right here. This is your roadmap to a higher-performing Google Ads account. Bookmark this email or print it out and keep it handy.</p>
+                </div>
+
+                <!-- The Complete Checklist -->
+                <div class="section">
+                    <h2 class="section-title">The Complete Checklist</h2>
+
+                    <!-- Step 1 -->
+                    <div class="step-group">
+                        <div class="step-title">Step 1: Lifetime Value (LTV)</div>
+                        <div class="checkbox-item">Calculate average revenue per patient (including full continuum of care)</div>
+                        <div class="checkbox-item">Factor in readmission and alumni return rates</div>
+                        <div class="checkbox-item">Set target CPA at 8-12% of calculated LTV</div>
+                        <div class="checkbox-item">Share LTV data with your marketing team and agency</div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-group">
+                        <div class="step-title">Step 2: Martech Stack</div>
+                        <div class="checkbox-item">Audit CRM lead capture — are all Google Ads leads tracked with UTMs?</div>
+                        <div class="checkbox-item">Implement dynamic call tracking on all pages</div>
+                        <div class="checkbox-item">Verify GA4 events and GTM tags (no duplicates, no missing events)</div>
+                        <div class="checkbox-item">Map your complete lead flow: Ad → Landing Page → CRM → Admissions</div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-group">
+                        <div class="step-title">Step 3: Enhanced Conversions for Leads (ECL)</div>
+                        <div class="checkbox-item">Enable Enhanced Conversions in Google Ads settings</div>
+                        <div class="checkbox-item">Verify GCLID capture on all form submissions</div>
+                        <div class="checkbox-item">Set up automated conversion signals from CRM</div>
+                        <div class="checkbox-item">Monitor conversion match rate (target: 85%+)</div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="step-group">
+                        <div class="step-title">Step 4: Offline Conversion Tracking</div>
+                        <div class="checkbox-item">Define your offline conversion events (VOB, admitted, etc.)</div>
+                        <div class="checkbox-item">Set up GCLID-based conversion import</div>
+                        <div class="checkbox-item">Choose upload method: manual, Zapier, or API</div>
+                        <div class="checkbox-item">Assign conversion values based on LTV</div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="step-group">
+                        <div class="step-title">Step 5: Account Structure</div>
+                        <div class="checkbox-item">Separate branded, service, condition, and geographic campaigns</div>
+                        <div class="checkbox-item">Ensure each ad group has tightly themed keywords (10-20 max)</div>
+                        <div class="checkbox-item">Build comprehensive negative keyword lists</div>
+                        <div class="checkbox-item">Eliminate keyword overlap between campaigns</div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="step-group">
+                        <div class="step-title">Step 6: Keyword Strategy</div>
+                        <div class="checkbox-item">Pull and review Search Terms Report (last 90 days)</div>
+                        <div class="checkbox-item">Organize keywords into 3 tiers by intent level</div>
+                        <div class="checkbox-item">Match types aligned to data volume and intent</div>
+                        <div class="checkbox-item">Add 200+ negative keywords to block waste</div>
+                    </div>
+
+                    <!-- Step 7 -->
+                    <div class="step-group">
+                        <div class="step-title">Step 7: Bidding & Budget</div>
+                        <div class="checkbox-item">Select bidding strategy based on conversion volume</div>
+                        <div class="checkbox-item">Set target CPA from LTV analysis</div>
+                        <div class="checkbox-item">Allocate budget: 40% brand / 35% high-intent / 15% mid-funnel / 10% testing</div>
+                        <div class="checkbox-item">Allow 2-4 weeks for Smart Bidding learning periods</div>
+                    </div>
+                </div>
+
+                <!-- By the Numbers -->
+                <div class="by-numbers">
+                    <div class="by-numbers-title">By the Numbers</div>
+                    <div class="stat"><span class="stat-number">4,000%</span> ROI on top-performing campaigns</div>
+                    <div class="stat"><span class="stat-number">$35M+</span> in annual insurance revenue generated</div>
+                    <div class="stat">Trusted by <span class="stat-number">20+</span> behavioral health centers nationwide</div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="cta-section">
+                    <h2 class="cta-title">Don't Want to Do This Alone?</h2>
+                    <p class="cta-body">Auditing your Google Ads account is complex — especially in behavioral health where compliance, high CPCs, and long sales cycles make every decision critical. Glasshouse Agency has helped behavioral health centers across the country implement every step in this checklist. Let's see what we can do for you.</p>
+                    <a href="https://glasshouseagency.com/contact" class="cta-button" style="display: inline-block; background-color: #5BBFA7; color: #ffffff; padding: 18px 48px; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 16px;">Get Your Free Google Ads Audit →</a>
+                    <div class="cta-subtext">30-minute call. No obligation. Real insights.</div>
+                </div>
+
+                <!-- Thank You -->
+                <div class="thank-you">
+                    <p class="thank-you-text">Thanks for following along with our <strong>7 Steps to Audit Your Google Ads</strong> series. We hope it's been valuable. If you found this helpful, forward it to a colleague who could use it too.</p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <img src="images/glasshouse-mark-light.png" alt="Glasshouse" width="32" height="32" class="footer-logo" style="width:32px;height:32px;display:inline-block;border-radius:4px;">
+                <div class="footer-company">GLASSHOUSE AGENCY</div>
+                <p style="margin: 12px 0; color: #999;">Behavioral health marketing experts</p>
+                <div class="divider" style="border-color: #333;"></div>
+                <p style="margin: 16px 0 8px 0;">
+                    <a href="https://glasshouseagency.com" class="footer-link">glasshouseagency.com</a>
+                </p>
+                <p style="margin: 0; color: #999;">
+                    <a href="#" class="footer-link">Unsubscribe</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

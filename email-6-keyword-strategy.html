@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email 6: Keyword Strategy & Match Types</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Aileron', 'Raleway', Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        .accent-bar {
+            height: 4px;
+            background-color: #5BBFA7;
+            width: 100%;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            background-color: #ffffff;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .series-label {
+            font-size: 12px;
+            color: #666666;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .progress-bar {
+            padding: 0 24px 24px;
+            background-color: #ffffff;
+        }
+        .progress-label {
+            font-size: 12px;
+            color: #202732;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .progress-track {
+            height: 6px;
+            background-color: #e8e8e8;
+            display: flex;
+            gap: 4px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-segment {
+            flex: 1;
+            background-color: #e8e8e8;
+            border-radius: 2px;
+        }
+        .progress-segment.filled {
+            background-color: #5BBFA7;
+        }
+        .hero {
+            background-color: #202732;
+            padding: 48px 24px;
+            text-align: center;
+        }
+        .step-badge {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        .hero-title {
+            color: #ffffff;
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 0 0 12px 0;
+        }
+        .hero-subtitle {
+            color: #b0b0b0;
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .body-section {
+            padding: 32px 24px;
+            background-color: #ffffff;
+        }
+        .intro-text {
+            color: #333333;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 0 28px 0;
+        }
+        .section-title {
+            color: #202732;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 28px 0 18px 0;
+        }
+        .tier-card {
+            border-left: 4px solid #5BBFA7;
+            padding: 16px;
+            background-color: #f9f9f9;
+            margin-bottom: 12px;
+            border-radius: 2px;
+        }
+        .tier-header {
+            color: #202732;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 6px 0;
+        }
+        .tier-cpc {
+            color: #5BBFA7;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+        .tier-description {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0 0 8px 0;
+        }
+        .tier-example {
+            color: #333333;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0;
+            font-style: italic;
+        }
+        .match-type-list {
+            margin: 16px 0;
+        }
+        .match-type-item {
+            display: flex;
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .match-bullet {
+            color: #5BBFA7;
+            font-weight: 700;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .match-text {
+            color: #333333;
+        }
+        .callout-box {
+            background-color: #202732;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 28px 0;
+            border-left: 4px solid #5BBFA7;
+        }
+        .callout-label {
+            color: #5BBFA7;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .callout-text {
+            color: #e8e8e8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .action-box {
+            background-color: #e8f9f6;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 28px 0;
+        }
+        .action-title {
+            color: #202732;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .action-item {
+            color: #333333;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .action-item:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #5BBFA7;
+            font-weight: 700;
+        }
+        .action-item:last-child {
+            margin-bottom: 0;
+        }
+        .cta-section {
+            background-color: #f9f9f9;
+            padding: 32px 24px;
+            text-align: center;
+        }
+        .cta-intro {
+            color: #202732;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .cta-description {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: #ffffff;
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .cta-button:hover {
+            background-color: #4a9f8f;
+        }
+        .coming-next {
+            background-color: #f0f0f0;
+            padding: 24px;
+            margin-top: 0;
+            border-top: 1px solid #e0e0e0;
+        }
+        .coming-next-label {
+            color: #202732;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .coming-next-title {
+            color: #202732;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0;
+        }
+        .footer {
+            background-color: #202732;
+            padding: 24px;
+            text-align: center;
+            color: #999999;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        .footer-logo {
+            width: 32px;
+            height: 32px;
+            display: inline-block;
+        }
+        .footer-info {
+            margin: 12px 0;
+        }
+        .footer-link {
+            color: #5BBFA7;
+            text-decoration: none;
+        }
+        .footer-divider {
+            color: #333333;
+            margin: 0 4px;
+        }
+        .unsubscribe {
+            margin-top: 16px;
+            border-top: 1px solid #333333;
+            padding-top: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Accent Bar -->
+        <div class="accent-bar"></div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-section">
+                <img src="images/glasshouse-mark-dark.png" alt="Glasshouse" width="40" height="40" style="width:40px;height:40px;display:block;border-radius:4px;">
+            </div>
+            <div class="series-label">Google Ads Audit Series</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-label">STEP 6 OF 7</div>
+            <div class="progress-track">
+                <div class="progress-segment filled"></div>
+                <div class="progress-segment filled"></div>
+                <div class="progress-segment filled"></div>
+                <div class="progress-segment filled"></div>
+                <div class="progress-segment filled"></div>
+                <div class="progress-segment filled"></div>
+                <div class="progress-segment"></div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="step-badge">STEP 6</div>
+            <h1 class="hero-title">Keyword Strategy & Match Types</h1>
+            <p class="hero-subtitle">30% of your ad spend might be going to clicks that will never convert. Here's how to find out.</p>
+        </div>
+
+        <!-- Body Content -->
+        <div class="body-section">
+            <!-- Opening -->
+            <p class="intro-text">Keywords are the foundation of every Google Ads campaign. But in behavioral health, keyword strategy is uniquely challenging — you're navigating high CPCs, strict policies, and a mix of informational vs. high-intent searches. Getting this wrong means paying $50-100+ per click for people who will never become patients.</p>
+
+            <!-- 3 Tiers Section -->
+            <h2 class="section-title">The 3 Tiers of Behavioral Health Keywords</h2>
+
+            <div class="tier-card">
+                <div class="tier-header">Tier 1: High-Intent Treatment Keywords</div>
+                <div class="tier-cpc">$40-150 CPC</div>
+                <div class="tier-example">"drug rehab near me," "residential treatment center," "inpatient alcohol treatment"</div>
+                <div class="tier-description">These are expensive but convert the best. These searchers are ready for treatment. You need these, but you need to be smart about match types and negatives.</div>
+            </div>
+
+            <div class="tier-card">
+                <div class="tier-header">Tier 2: Condition + Help Keywords</div>
+                <div class="tier-cpc">$15-60 CPC</div>
+                <div class="tier-example">"help for alcohol addiction," "how to get sober," "mental health treatment options"</div>
+                <div class="tier-description">Mid-funnel. Not ready to admit tomorrow but actively seeking solutions. Good for building pipeline with the right landing page.</div>
+            </div>
+
+            <div class="tier-card">
+                <div class="tier-header">Tier 3: Insurance & Logistics Keywords</div>
+                <div class="tier-cpc">$20-80 CPC</div>
+                <div class="tier-example">"does insurance cover rehab," "rehab that accepts Aetna," "how much does treatment cost"</div>
+                <div class="tier-description">High-value qualifiers. If someone is asking about insurance coverage, they're seriously considering treatment.</div>
+            </div>
+
+            <!-- Match Type Strategy -->
+            <h2 class="section-title">Match Type Strategy for 2025+</h2>
+
+            <div class="match-type-list">
+                <div class="match-type-item">
+                    <div class="match-bullet">•</div>
+                    <div class="match-text"><strong>Broad match + Smart Bidding</strong> is now the standard recommendation from Google, BUT it requires sufficient conversion data (aim for 30+ conversions/month per campaign)</div>
+                </div>
+                <div class="match-type-item">
+                    <div class="match-bullet">•</div>
+                    <div class="match-text"><strong>Phrase match</strong> for mid-volume campaigns where you need more control</div>
+                </div>
+                <div class="match-type-item">
+                    <div class="match-bullet">•</div>
+                    <div class="match-text"><strong>Exact match</strong> for your highest-value, highest-CPC keywords where every click matters</div>
+                </div>
+                <div class="match-type-item">
+                    <div class="match-bullet">•</div>
+                    <div class="match-text"><strong>Negative keywords are NON-NEGOTIABLE:</strong> block "free," "jobs," "salary," "school," "volunteer," and condition-specific terms that don't match your services</div>
+                </div>
+            </div>
+
+            <!-- Real-World Example Callout -->
+            <div class="callout-box">
+                <div class="callout-label">REAL-WORLD EXAMPLE</div>
+                <p class="callout-text">A luxury rehab was spending $120K/month but 30% of their clicks were from broad match keywords triggering on irrelevant searches like 'free drug rehab' and 'rehab jobs near me.' After implementing a tiered keyword strategy with proper negatives, they cut wasted spend by $36K/month and increased qualified leads by 45%.</p>
+            </div>
+
+            <!-- Action Items -->
+            <div class="action-box">
+                <div class="action-title">Action Items</div>
+                <div class="action-item">Pull your Search Terms Report for the last 90 days — how much waste do you see?</div>
+                <div class="action-item">Organize keywords into the 3 tiers based on intent level</div>
+                <div class="action-item">Review match types — are high-CPC keywords on broad match without enough data?</div>
+                <div class="action-item">Build a negative keyword list of at least 200+ terms</div>
+                <div class="action-item">Check for keyword cannibalization (same keywords in multiple campaigns)</div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <div class="cta-intro">Want Us to Audit Your Keyword Strategy?</div>
+            <p class="cta-description">We know behavioral health keywords inside and out — including the ones your competitors are missing.</p>
+            <a href="https://glasshouseagency.com/contact" class="cta-button">Get a Keyword Audit →</a>
+        </div>
+
+        <!-- Coming Next -->
+        <div class="coming-next">
+            <div class="coming-next-label">COMING NEXT</div>
+            <h3 class="coming-next-title">Step 7: Bidding & Budget Strategy</h3>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <img src="images/glasshouse-mark-light.png" alt="Glasshouse" width="32" height="32" class="footer-logo" style="width:32px;height:32px;display:inline-block;border-radius:4px;">
+            <div class="footer-info">
+                <strong>Glasshouse Agency</strong><br>
+                Behavioral Health Marketing Experts
+            </div>
+            <div class="footer-info">
+                <a href="https://glasshouseagency.com" class="footer-link">Visit Website</a>
+                <span class="footer-divider">•</span>
+                <a href="https://glasshouseagency.com/contact" class="footer-link">Contact Us</a>
+            </div>
+            <div class="unsubscribe">
+                <a href="#" class="footer-link">Unsubscribe</a> from this series
+            </div>
+        </div>
+    </div>
+</body>
+</html>

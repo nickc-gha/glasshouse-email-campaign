@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email 3: Enhanced Conversions for Leads</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aileron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Aileron', 'Raleway', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        .email-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        .accent-bar {
+            height: 4px;
+            background-color: #5BBFA7;
+        }
+        .header {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .logo {
+            width: 40px;
+            height: 40px;
+            display: block;
+        }
+        .header-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: #202732;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .progress-bar {
+            padding: 16px 24px;
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .progress-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #202732;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .progress-segments {
+            display: flex;
+            gap: 4px;
+        }
+        .segment {
+            flex: 1;
+            height: 4px;
+            background-color: #d9d9d9;
+            border-radius: 2px;
+        }
+        .segment.active {
+            background-color: #5BBFA7;
+        }
+        .hero {
+            background-color: #202732;
+            color: white;
+            padding: 40px 24px;
+            text-align: center;
+        }
+        .step-badge {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: #202732;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        .hero p {
+            font-size: 16px;
+            color: #b8b8b8;
+            line-height: 1.5;
+        }
+        .body-content {
+            padding: 32px 24px;
+        }
+        .opening-text {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+        .opening-text strong {
+            color: #202732;
+            font-weight: 600;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #202732;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .content-block {
+            margin-bottom: 32px;
+        }
+        .numbered-card {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .numbered-card:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .card-number {
+            min-width: 32px;
+            width: 32px;
+            height: 32px;
+            background-color: #5BBFA7;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .card-content {
+            flex: 1;
+        }
+        .card-content strong {
+            display: block;
+            color: #202732;
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+        .card-content p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+        .green-border-card {
+            border-left: 4px solid #5BBFA7;
+            padding-left: 16px;
+            margin-bottom: 16px;
+        }
+        .callout-box {
+            background-color: #202732;
+            color: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin: 32px 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .callout-box strong {
+            color: #5BBFA7;
+            font-weight: 600;
+        }
+        .action-box {
+            background-color: #f0faf8;
+            border: 1px solid #d4ede8;
+            padding: 24px;
+            border-radius: 8px;
+            margin: 32px 0;
+        }
+        .action-box .section-title {
+            margin-bottom: 12px;
+        }
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.5;
+        }
+        .action-item:last-child {
+            margin-bottom: 0;
+        }
+        .action-item::before {
+            content: "→";
+            color: #5BBFA7;
+            font-weight: 700;
+            margin-right: 12px;
+            min-width: 16px;
+        }
+        .cta-section {
+            background-color: #f9f9f9;
+            padding: 32px 24px;
+            text-align: center;
+            border-top: 1px solid #e8e8e8;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .cta-section h3 {
+            font-size: 18px;
+            color: #202732;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .cta-section p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease;
+        }
+        .cta-button:hover {
+            background-color: #4a9f92;
+        }
+        .coming-next {
+            background-color: #f9f9f9;
+            padding: 32px 24px;
+            border-top: 1px solid #e8e8e8;
+            text-align: center;
+        }
+        .coming-next p {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .coming-next h4 {
+            font-size: 16px;
+            color: #202732;
+            font-weight: 700;
+        }
+        .footer {
+            background-color: #202732;
+            color: white;
+            padding: 32px 24px;
+            text-align: center;
+            font-size: 12px;
+        }
+        .footer-logo-section {
+            margin-bottom: 20px;
+        }
+        .footer-logo {
+            width: 32px;
+            height: 32px;
+            display: inline-block;
+        }
+        .footer-info {
+            font-size: 11px;
+            color: #888;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .footer-link {
+            color: #5BBFA7;
+            text-decoration: none;
+        }
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+        .divider {
+            height: 1px;
+            background-color: #333;
+            margin: 16px 0;
+        }
+        .unsubscribe {
+            font-size: 10px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <!-- Accent Bar -->
+        <div class="accent-bar"></div>
+
+        <!-- Header -->
+        <div class="header">
+            <img src="images/glasshouse-mark-dark.png" alt="Glasshouse" width="40" height="40" class="logo" style="width:40px;height:40px;display:block;border-radius:4px;">
+            <div class="header-text">Google Ads Audit Series</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-label">Step 3 of 7</div>
+            <div class="progress-segments">
+                <div class="segment active"></div>
+                <div class="segment active"></div>
+                <div class="segment active"></div>
+                <div class="segment"></div>
+                <div class="segment"></div>
+                <div class="segment"></div>
+                <div class="segment"></div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="step-badge">Step 3</div>
+            <h1>Enhanced Conversions for Leads</h1>
+            <p>The most overlooked feature that could cut your cost-per-admission by 30%+</p>
+        </div>
+
+        <!-- Body Content -->
+        <div class="body-content">
+            <!-- Opening -->
+            <div class="opening-text">
+                <strong>Enhanced Conversions for Leads is one of the most powerful — and most overlooked — features in Google Ads.</strong> If you're not using it, you're leaving massive optimization potential on the table.
+            </div>
+
+            <!-- What is ECL Section -->
+            <div class="content-block">
+                <div class="section-title">What is Enhanced Conversions for Leads?</div>
+                <div class="green-border-card">
+                    <p>Standard conversion tracking tells Google "someone submitted a form." <strong>ECL goes further</strong> — it sends hashed first-party data (like email or phone) back to Google so it can match online ad interactions to offline conversions.</p>
+                </div>
+                <p style="font-size: 14px; color: #555; line-height: 1.6;">For behavioral health, this is game-changing. A lead fills out a form from a Google Ad → your CRM captures it → when that lead becomes an admission, ECL sends that signal back to Google → Google learns which clicks lead to <strong>ACTUAL patients</strong>, not just form fills.</p>
+            </div>
+
+            <!-- Why It Matters Section -->
+            <div class="content-block">
+                <div class="section-title">Why It Matters for Behavioral Health</div>
+                <div class="numbered-card green-border-card">
+                    <div class="card-number">1</div>
+                    <div class="card-content">
+                        <strong>Better Algorithm Training</strong>
+                        <p>Google's Smart Bidding algorithms can now optimize toward admissions, not just leads. This means higher-quality clicks.</p>
+                    </div>
+                </div>
+                <div class="numbered-card green-border-card">
+                    <div class="card-number">2</div>
+                    <div class="card-content">
+                        <strong>Improved Match Rates</strong>
+                        <p>ECL typically improves conversion match rates by 15–30%. More matched conversions = more data = better optimization.</p>
+                    </div>
+                </div>
+                <div class="numbered-card green-border-card">
+                    <div class="card-number">3</div>
+                    <div class="card-content">
+                        <strong>Privacy-Safe</strong>
+                        <p>Uses SHA-256 hashing. No raw PII is shared with Google. HIPAA-friendly when implemented correctly.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-World Example -->
+            <div class="callout-box">
+                <strong>Real-World Example:</strong> A residential treatment center in Arizona implemented ECL and saw their conversion match rate jump from 62% to 91%. Within 60 days, their cost-per-admission dropped by 34% because Google was finally optimizing toward the right signals.
+            </div>
+
+            <!-- How to Implement -->
+            <div class="content-block">
+                <div class="section-title">How to Implement ECL</div>
+                <div class="numbered-card">
+                    <div class="card-number">1</div>
+                    <div class="card-content">
+                        <strong>CRM Setup</strong>
+                        <p>You need a CRM that captures the Google Click ID (GCLID) or uses hashed email matching.</p>
+                    </div>
+                </div>
+                <div class="numbered-card">
+                    <div class="card-number">2</div>
+                    <div class="card-content">
+                        <strong>Enable Enhanced Conversions</strong>
+                        <p>Set up the Enhanced Conversions tag in GTM or directly in your Google Ads account.</p>
+                    </div>
+                </div>
+                <div class="numbered-card">
+                    <div class="card-number">3</div>
+                    <div class="card-content">
+                        <strong>Create Conversion Trigger</strong>
+                        <p>Create a pipeline trigger in your CRM that fires when a lead reaches "admission" status.</p>
+                    </div>
+                </div>
+                <div class="numbered-card">
+                    <div class="card-number">4</div>
+                    <div class="card-content">
+                        <strong>Test & Verify</strong>
+                        <p>Test and verify matching is working in the Google Ads diagnostics.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Items -->
+            <div class="action-box">
+                <div class="section-title">Your Action Items</div>
+                <div class="action-item">Check if Enhanced Conversions for Leads is enabled in your Google Ads account</div>
+                <div class="action-item">Verify your CRM captures GCLID with every form submission</div>
+                <div class="action-item">Set up automated conversion signals when leads convert to admissions</div>
+                <div class="action-item">Monitor your conversion match rate in Google Ads diagnostics</div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h3>Need Help Setting Up ECL?</h3>
+            <p>Enhanced Conversions for Leads requires careful implementation — especially in healthcare. We've set it up for dozens of behavioral health centers.</p>
+            <a href="https://www.glasshouseagency.com/contact" class="cta-button">Let's Set Up ECL Together →</a>
+        </div>
+
+        <!-- Coming Next -->
+        <div class="coming-next">
+            <p>Coming Next</p>
+            <h4>Step 4: Offline Conversion Tracking</h4>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-logo-section">
+                <img src="images/glasshouse-mark-light.png" alt="Glasshouse" width="32" height="32" class="footer-logo" style="width:32px;height:32px;display:inline-block;border-radius:4px;">
+                <div style="font-weight: 600; font-size: 12px;">Glasshouse Agency</div>
+            </div>
+            <div class="footer-info">
+                Behavioral Health Marketing Experts<br>
+                <a href="https://www.glasshouseagency.com" class="footer-link">glasshouseagency.com</a>
+            </div>
+            <div class="divider"></div>
+            <div class="unsubscribe">
+                <a href="#" class="footer-link">Unsubscribe</a> from this series
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email 4: Offline Conversion Tracking - Google Ads Audit Series</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aileron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Aileron', 'Raleway', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .email-wrapper {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Top Accent Bar */
+        .accent-bar {
+            height: 4px;
+            background-color: #5BBFA7;
+            width: 100%;
+        }
+
+        /* Header */
+        .header {
+            background-color: #ffffff;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            display: block;
+        }
+
+        .header-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #202732;
+            letter-spacing: 0.5px;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            padding: 20px 24px;
+            background-color: #f9f9f9;
+        }
+
+        .progress-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #5BBFA7;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            display: flex;
+            gap: 4px;
+            height: 6px;
+        }
+
+        .progress-segment {
+            flex: 1;
+            height: 6px;
+            background-color: #e0e0e0;
+            border-radius: 3px;
+        }
+
+        .progress-segment.filled {
+            background-color: #5BBFA7;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #202732 0%, #1a2622 100%);
+            color: white;
+            padding: 40px 24px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: #b3d9d3;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* Body Content */
+        .body-content {
+            padding: 40px 24px;
+        }
+
+        .opening-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #202732;
+            margin-bottom: 16px;
+            margin-top: 24px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            font-weight: 500;
+            color: #202732;
+            margin-bottom: 12px;
+            margin-top: 20px;
+        }
+
+        .subsection-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 12px;
+            margin-left: 0;
+        }
+
+        /* Numbered Cards */
+        .cards-section {
+            margin: 28px 0;
+        }
+
+        .card {
+            display: flex;
+            margin-bottom: 20px;
+            border-left: 4px solid #5BBFA7;
+            padding-left: 16px;
+        }
+
+        .card-number {
+            width: 32px;
+            height: 32px;
+            background-color: #5BBFA7;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-left: -16px;
+            margin-top: -2px;
+            margin-right: 12px;
+        }
+
+        .card-content {
+            flex: 1;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #202732;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .card-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Dark Callout Box */
+        .callout-box {
+            background-color: #f0f0f0;
+            border-left: 4px solid #5BBFA7;
+            padding: 20px 16px;
+            margin: 28px 0;
+            border-radius: 2px;
+        }
+
+        .callout-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #5BBFA7;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .callout-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #202732;
+            font-style: italic;
+        }
+
+        /* Light Teal Action Items Box */
+        .action-items {
+            background-color: #f0fdf9;
+            border: 1px solid #d4e8e4;
+            padding: 20px;
+            margin: 28px 0;
+            border-radius: 4px;
+        }
+
+        .action-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #202732;
+            margin-bottom: 14px;
+        }
+
+        .action-item {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 10px;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .action-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .action-item::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #5BBFA7;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            margin: 32px 0;
+            padding: 24px 0;
+        }
+
+        .cta-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: #202732;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .cta-subtitle {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background-color 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: #4aa892;
+        }
+
+        /* Coming Next Section */
+        .coming-next {
+            background-color: #f9f9f9;
+            padding: 24px;
+            margin-top: 32px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .coming-next-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #5BBFA7;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .coming-next-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #202732;
+        }
+
+        .coming-next-desc {
+            font-size: 13px;
+            color: #666;
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #202732;
+            color: #ffffff;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            width: 32px;
+            height: 32px;
+            display: inline-block;
+        }
+
+        .footer-company {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .footer-info {
+            font-size: 12px;
+            color: #a0a0a0;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .footer-link {
+            color: #5BBFA7;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background-color: #2a2a2a;
+            margin: 16px 0;
+        }
+
+        .footer-unsubscribe {
+            font-size: 11px;
+            color: #808080;
+        }
+
+        .footer-unsubscribe a {
+            color: #5BBFA7;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .email-wrapper {
+                max-width: 100%;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .header {
+                padding: 16px;
+            }
+
+            .hero-title {
+                font-size: 24px;
+            }
+
+            .body-content {
+                padding: 24px 16px;
+            }
+
+            .footer {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <!-- Top Accent Bar -->
+        <div class="accent-bar"></div>
+
+        <!-- Header -->
+        <div class="header">
+            <img src="images/glasshouse-mark-dark.png" alt="Glasshouse" width="40" height="40" class="logo" style="width:40px;height:40px;display:block;border-radius:4px;">
+            <div class="header-text">GOOGLE ADS AUDIT SERIES</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-label">Step 4 of 7</div>
+            <div class="progress-bar">
+                <div class="progress-segment filled"></div>
+                <div class="progress-segment filled"></div>
+                <div class="progress-segment filled"></div>
+                <div class="progress-segment filled"></div>
+                <div class="progress-segment"></div>
+                <div class="progress-segment"></div>
+                <div class="progress-segment"></div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="step-badge">Step 4</div>
+            <h1 class="hero-title">Offline Conversion Tracking</h1>
+            <p class="hero-subtitle">Close the loop between ad clicks and actual patient admissions</p>
+        </div>
+
+        <!-- Body Content -->
+        <div class="body-content">
+            <!-- Opening -->
+            <p class="opening-text">Most behavioral health admissions don't happen online — they happen over the phone, in person, or after multiple touchpoints. Offline Conversion Tracking bridges that gap, telling Google which ad clicks actually led to patients walking through your doors.</p>
+
+            <!-- Why It Matters -->
+            <h2 class="section-title">Why Offline Conversions Matter</h2>
+
+            <p class="subsection-text">The behavioral health sales cycle is complex. Someone clicks an ad, calls, speaks with admissions, runs VOB, and maybe admits days or weeks later. Without offline conversion tracking, Google only sees the click and maybe the call — it has no idea which clicks actually became revenue.</p>
+
+            <p class="subsection-text">This means Google's algorithms are optimizing blindly. They're sending you more of whatever generated clicks — not what generated admissions.</p>
+
+            <!-- The 3 Types -->
+            <h2 class="section-title">The 3 Types of Offline Conversion Data</h2>
+
+            <div class="cards-section">
+                <div class="card">
+                    <div class="card-number">1</div>
+                    <div class="card-content">
+                        <div class="card-title">Phone Call Outcomes</div>
+                        <div class="card-text">Track which calls resulted in verified admissions. Use call tracking + CRM integration to tag calls as "admitted," "VOB completed," "no-show," etc.</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">2</div>
+                    <div class="card-content">
+                        <div class="card-title">CRM Pipeline Events</div>
+                        <div class="card-text">Upload or auto-sync key pipeline stages: Lead → Qualified → VOB Approved → Admitted → Completed Treatment. Each stage tells Google more about lead quality.</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">3</div>
+                    <div class="card-content">
+                        <div class="card-title">Revenue Data</div>
+                        <div class="card-text">The ultimate signal. When you upload actual revenue values (even approximated), Google can optimize for highest-value patients, not just the most patients.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-World Example -->
+            <div class="callout-box">
+                <div class="callout-label">Real-World Example</div>
+                <div class="callout-text">A dual-diagnosis facility in Texas was spending $80K/month on Google Ads but couldn't tell which campaigns drove actual admissions. After implementing offline conversion tracking with their CRM, they discovered that 65% of their admissions came from just 2 campaigns. They reallocated budget accordingly and increased admissions by 28% while reducing spend by 15%.</div>
+            </div>
+
+            <!-- Implementation -->
+            <h2 class="section-title">Implementation Approaches</h2>
+
+            <div class="cards-section">
+                <div class="card">
+                    <div class="card-number">1</div>
+                    <div class="card-content">
+                        <div class="card-title">Manual Upload via Google Ads</div>
+                        <div class="card-text">Simplest but tedious</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">2</div>
+                    <div class="card-content">
+                        <div class="card-title">Zapier/Make Integration</div>
+                        <div class="card-text">Automated, mid-complexity</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">3</div>
+                    <div class="card-content">
+                        <div class="card-title">Direct API Connection</div>
+                        <div class="card-text">Most robust, requires developer</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">4</div>
+                    <div class="card-content">
+                        <div class="card-title">Google Ads Offline Conversion Import</div>
+                        <div class="card-text">With GCLID matching</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Items -->
+            <div class="action-items">
+                <div class="action-title">Your Action Items</div>
+                <div class="action-item">Ensure your CRM captures GCLID for every Google Ads lead</div>
+                <div class="action-item">Define your offline conversion events (VOB complete, admitted, etc.)</div>
+                <div class="action-item">Choose your upload method: manual, automated, or API</div>
+                <div class="action-item">Set conversion values based on your LTV calculation from Step 1</div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-section">
+                <div class="cta-text">Ready to Close the Loop on Your Google Ads?</div>
+                <div class="cta-subtitle">We specialize in connecting behavioral health CRMs to Google Ads for full-funnel visibility.</div>
+                <a href="https://glasshouseagency.com/contact" class="cta-button">Get Full-Funnel Tracking →</a>
+            </div>
+
+            <!-- Coming Next -->
+            <div class="coming-next">
+                <div class="coming-next-label">Coming Next</div>
+                <div class="coming-next-text">Step 5: Account Structure & Campaign Organization</div>
+                <div class="coming-next-desc">The foundation of scalable, manageable Google Ads accounts</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <img src="images/glasshouse-mark-light.png" alt="Glasshouse" width="32" height="32" class="footer-logo" style="width:32px;height:32px;display:inline-block;border-radius:4px;">
+            <div class="footer-company">Glasshouse Agency</div>
+            <div class="footer-info">
+                Behavioral Health Marketing Experts<br>
+                <a href="https://glasshouseagency.com" class="footer-link">glasshouseagency.com</a>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-unsubscribe">
+                <a href="#">Unsubscribe</a> from this series
+            </div>
+        </div>
+    </div>
+</body>
+</html>

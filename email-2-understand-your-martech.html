@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email 2: Understand Your Martech Stack - Google Ads Audit Series</title>
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Aileron', 'Raleway', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .email-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+
+        .accent-bar {
+            height: 4px;
+            background-color: #5BBFA7;
+        }
+
+        /* Header */
+        .header {
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .header-logo {
+            width: 40px;
+            height: 40px;
+        }
+
+        .header-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .header-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #202732;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            padding: 20px 30px;
+            background-color: #f9f9f9;
+        }
+
+        .progress-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background-color: #e8e8e8;
+            border-radius: 2px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .progress-segment {
+            flex: 1;
+            height: 100%;
+            background-color: #e8e8e8;
+            margin-right: 2px;
+        }
+
+        .progress-segment.active {
+            background-color: #5BBFA7;
+        }
+
+        .progress-segment:last-child {
+            margin-right: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #202732 0%, #1a2a26 100%);
+            padding: 40px 30px;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background-color: rgba(91, 191, 167, 0.15);
+            border: 1px solid #5BBFA7;
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #5BBFA7;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Body Content */
+        .body {
+            padding: 40px 30px;
+            background-color: #ffffff;
+        }
+
+        .body-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .body-text strong {
+            color: #202732;
+            font-weight: 600;
+        }
+
+        /* Numbered Cards */
+        .cards-section {
+            margin: 30px 0;
+        }
+
+        .card {
+            margin-bottom: 20px;
+            border-left: 4px solid #5BBFA7;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .card-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: #5BBFA7;
+            color: #ffffff;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #202732;
+            margin-bottom: 10px;
+        }
+
+        .card-content {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Callout Box */
+        .callout {
+            background-color: #202732;
+            color: #ffffff;
+            padding: 25px;
+            border-radius: 4px;
+            margin: 30px 0;
+            border-left: 4px solid #5BBFA7;
+        }
+
+        .callout-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #5BBFA7;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .callout-content {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Light Teal Action Box */
+        .action-box {
+            background-color: #f0f9f7;
+            border: 1px solid #d4efea;
+            border-left: 4px solid #5BBFA7;
+            padding: 25px;
+            border-radius: 0 4px 4px 0;
+            margin: 30px 0;
+        }
+
+        .action-box-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #202732;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .action-item {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .action-item:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #5BBFA7;
+            font-weight: 700;
+        }
+
+        .action-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+            margin: 30px 0;
+        }
+
+        .cta-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #202732;
+            margin-bottom: 12px;
+        }
+
+        .cta-subtext {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: #ffffff;
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            background-color: #4a9f8f;
+        }
+
+        /* Coming Next Section */
+        .coming-next {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 4px;
+            margin: 30px 0;
+            border-left: 4px solid #5BBFA7;
+        }
+
+        .coming-next-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #5BBFA7;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .coming-next-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #202732;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #202732;
+            color: #ffffff;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .footer-logo-section {
+            margin-bottom: 15px;
+        }
+
+        .footer-logo {
+            width: 32px;
+            height: 32px;
+            display: inline-block;
+        }
+
+        .footer-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .footer-company {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .footer-info {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .footer-links {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .footer-link {
+            display: inline-block;
+            font-size: 12px;
+            color: #5BBFA7;
+            text-decoration: none;
+            margin: 0 12px;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .email-wrapper {
+                max-width: 100% !important;
+            }
+
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .header-title {
+                font-size: 11px;
+            }
+
+            .hero-title {
+                font-size: 24px;
+            }
+
+            .body, .progress-section {
+                padding: 20px;
+            }
+
+            .cta-button {
+                display: block;
+                width: 100%;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <!-- Accent Bar -->
+        <div class="accent-bar"></div>
+
+        <!-- Header -->
+        <table class="header" width="100%" cellpadding="0" cellspacing="0">
+            <tr>
+                <td width="40">
+                    <img src="images/glasshouse-mark-dark.png" alt="Glasshouse" width="40" height="40" style="width:40px;height:40px;display:block;">
+                </td>
+                <td align="right">
+                    <span class="header-title">Google Ads Audit Series</span>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="progress-label">Step 2 of 7</div>
+            <div class="progress-bar">
+                <div class="progress-segment active"></div>
+                <div class="progress-segment active"></div>
+                <div class="progress-segment"></div>
+                <div class="progress-segment"></div>
+                <div class="progress-segment"></div>
+                <div class="progress-segment"></div>
+                <div class="progress-segment"></div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="step-badge">Step 2</div>
+            <h1 class="hero-title">Understand Your Martech Stack</h1>
+            <p class="hero-subtitle">Your CRM, call tracking, and analytics are the backbone of your Google Ads performance. Here's what you need to audit.</p>
+        </div>
+
+        <!-- Body Content -->
+        <div class="body">
+            <!-- Opening -->
+            <p class="body-text">
+                Your martech stack is the infrastructure that connects your ads to admissions. <strong>If it's broken, no amount of ad spend will help.</strong>
+            </p>
+
+            <p class="body-text">
+                We've worked with dozens of behavioral health centers that were throwing tens of thousands of dollars at Google Ads, only to discover that their data was completely fragmented. Leads were disappearing. Calls weren't being tracked. Analytics were firing duplicate events.
+            </p>
+
+            <p class="body-text">
+                In this step, we're diving into the three critical components you need to audit before optimizing your ad spend.
+            </p>
+
+            <!-- Cards Section -->
+            <div class="cards-section">
+                <div class="card">
+                    <div class="card-number">1</div>
+                    <div class="card-title">CRM & Lead Management</div>
+                    <div class="card-content">
+                        Is your CRM capturing every lead from Google Ads? Many facilities lose 20-30% of leads because they aren't being tracked from click to admission. The flow should be: Ad Click → Landing Page → Form/Call → CRM → Admissions Team. If any step breaks, leads fall through the cracks.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">2</div>
+                    <div class="card-title">Call Tracking</div>
+                    <div class="card-content">
+                        70%+ of behavioral health inquiries come via phone. Without dynamic call tracking (like CallRail or CallTrackingMetrics), you can't attribute phone admissions back to specific keywords or campaigns. Dynamic number insertion ensures every ad has its own tracking number, so you know exactly which ads are generating phone calls.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">3</div>
+                    <div class="card-title">Analytics & Tag Management</div>
+                    <div class="card-content">
+                        GA4, Google Tag Manager, and conversion tracking need to be properly configured. Many facilities have duplicate tags, missing events, or broken tracking that makes their data unreliable. Bad data leads to bad decisions.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-World Example Callout -->
+            <div class="callout">
+                <div class="callout-label">Real-World Example</div>
+                <div class="callout-content">
+                    A PHP/IOP center in Florida discovered that 40% of their phone calls from Google Ads were going untracked. After implementing dynamic call tracking and connecting it to their CRM, they found their actual cost-per-admission was $1,200 — not $3,800 as they thought. They were actually outperforming their benchmarks; they just didn't know it.
+                </div>
+            </div>
+
+            <!-- How This Changes Your Ads -->
+            <p class="body-text">
+                <strong>When your martech is tight, you get clean data.</strong> Clean data means Google's algorithms can optimize toward the right signals. It means your team can follow up on every lead. It means you can finally trust your reporting—and make decisions based on reality, not guesses.
+            </p>
+
+            <!-- Action Items Box -->
+            <div class="action-box">
+                <div class="action-box-title">Your Action Items</div>
+                <div class="action-item">Audit your CRM to ensure all Google Ads leads are captured with UTM data</div>
+                <div class="action-item">Implement dynamic call tracking on all landing pages and website</div>
+                <div class="action-item">Verify GA4 events and GTM tags are firing correctly (no duplicates)</div>
+                <div class="action-item">Map your full lead flow: Ad Click → Landing Page → CRM → Admissions</div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <div class="cta-text">Not Sure If Your Martech Is Working?</div>
+                <div class="cta-subtext">
+                    We audit behavioral health marketing stacks every day. Let us find the gaps and fix them.
+                </div>
+                <a href="https://www.glasshouseagency.com/contact" class="cta-button">Get a Free Martech Audit →</a>
+            </div>
+
+            <!-- Coming Next -->
+            <div class="coming-next">
+                <div class="coming-next-label">Coming Next: Step 3</div>
+                <div class="coming-next-title">Enhanced Conversions for Leads (ECL)</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-logo-section">
+                <div class="footer-logo">
+                    <img src="images/glasshouse-mark-light.png" alt="Glasshouse" width="40" height="40" style="width:40px;height:40px;display:block;">
+                </div>
+            </div>
+            <div class="footer-company">Glasshouse Agency</div>
+            <div class="footer-info">
+                Behavioral health marketing experts.<br>
+                We help facilities fill beds with the right people.
+            </div>
+            <div class="footer-links">
+                <a href="https://www.glasshouseagency.com" class="footer-link">Website</a>
+                <a href="https://www.glasshouseagency.com/contact" class="footer-link">Contact</a>
+                <span style="display: inline-block; color: rgba(255, 255, 255, 0.3); margin: 0 12px;">|</span>
+                <a href="#" class="footer-link">Unsubscribe</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

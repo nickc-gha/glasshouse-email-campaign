@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Step 7: Bidding & Budget Strategy - Google Ads Audit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aileron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Aileron', 'Raleway', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .email-wrapper {
+            background-color: #f5f5f5;
+            padding: 20px 0;
+        }
+
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+
+        /* Top accent bar */
+        .accent-bar {
+            height: 4px;
+            background-color: #5BBFA7;
+        }
+
+        /* Header */
+        .header {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            display: block;
+        }
+
+        .header-text {
+            font-size: 14px;
+            color: #202732;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Progress bar */
+        .progress-section {
+            padding: 24px;
+            background-color: #f9f9f9;
+        }
+
+        .progress-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            display: flex;
+            gap: 4px;
+            height: 6px;
+        }
+
+        .progress-segment {
+            flex: 1;
+            background-color: #5BBFA7;
+            border-radius: 3px;
+            height: 6px;
+        }
+
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, #202732 0%, #1a1f1d 100%);
+            padding: 40px 24px;
+            text-align: center;
+            color: white;
+        }
+
+        .step-badge {
+            display: inline-block;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .final-indicator {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.5;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Main content */
+        .content {
+            padding: 32px 24px;
+        }
+
+        .opening-text {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #202732;
+            margin-bottom: 20px;
+            margin-top: 28px;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        /* Numbered cards */
+        .card {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 0;
+        }
+
+        .card-number {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background-color: #5BBFA7;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .card-content {
+            flex: 1;
+            padding-top: 2px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: #202732;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .card-description {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .card-detail {
+            font-size: 13px;
+            color: #777;
+            line-height: 1.5;
+        }
+
+        /* Left border on cards */
+        .strategy-card {
+            border-left: 4px solid #5BBFA7;
+            padding-left: 16px;
+            margin-left: 0;
+            margin-bottom: 16px;
+        }
+
+        .strategy-title {
+            font-weight: 700;
+            color: #202732;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .strategy-description {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* Budget allocation */
+        .allocation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 14px;
+        }
+
+        .allocation-item:last-child {
+            border-bottom: none;
+        }
+
+        .allocation-label {
+            font-weight: 600;
+            color: #202732;
+        }
+
+        .allocation-percentage {
+            color: #5BBFA7;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* Dark callout */
+        .dark-callout {
+            background: linear-gradient(135deg, #202732 0%, #1a1f1d 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 8px;
+            margin: 28px 0;
+        }
+
+        .callout-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #5BBFA7;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .callout-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+
+        .callout-highlight {
+            color: #5BBFA7;
+            font-weight: 700;
+        }
+
+        /* Light teal action items */
+        .action-items-box {
+            background-color: #f0faf8;
+            border: 1px solid #d4ebe7;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 28px 0;
+        }
+
+        .action-items-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #202732;
+            margin-bottom: 16px;
+        }
+
+        .action-item {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .action-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .action-item::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #5BBFA7;
+            font-weight: 700;
+        }
+
+        /* CTA section */
+        .cta-section {
+            background-color: #f9f9f9;
+            padding: 32px 24px;
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        .cta-heading {
+            font-size: 18px;
+            font-weight: 700;
+            color: #202732;
+            margin-bottom: 12px;
+        }
+
+        .cta-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: background-color 0.2s;
+        }
+
+        .cta-button:hover {
+            background-color: #4aaa96;
+            text-decoration: none;
+        }
+
+        /* Coming next */
+        .coming-next {
+            padding: 24px;
+            background-color: #f9f9f9;
+            border-top: 1px solid #e5e5e5;
+            text-align: center;
+        }
+
+        .coming-next-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #999;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .coming-next-text {
+            font-size: 15px;
+            font-weight: 700;
+            color: #5BBFA7;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #202732;
+            color: white;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            width: 32px;
+            height: 32px;
+            display: inline-block;
+        }
+
+        .footer-company {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .footer-text {
+            font-size: 12px;
+            color: #999;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .footer-link {
+            color: #5BBFA7;
+            text-decoration: none;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background-color: #333;
+            margin: 16px 0;
+        }
+
+        .unsubscribe {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .unsubscribe a {
+            color: #5BBFA7;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="email-container">
+            <!-- Accent bar -->
+            <div class="accent-bar"></div>
+
+            <!-- Header -->
+            <div class="header">
+                <img src="images/glasshouse-mark-dark.png" alt="Glasshouse" width="40" height="40" class="logo" style="width:40px;height:40px;display:block;border-radius:4px;">
+                <div class="header-text">Google Ads Audit Series</div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="progress-section">
+                <div class="progress-label">Step 7 of 7</div>
+                <div class="progress-bar">
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                    <div class="progress-segment"></div>
+                </div>
+            </div>
+
+            <!-- Hero section -->
+            <div class="hero">
+                <div class="step-badge">🎯</div>
+                <div class="final-indicator">Final Step</div>
+                <h1>Bidding & Budget Strategy</h1>
+                <p>Turn your audit insights into sustainable growth with the right bidding strategy and budget allocation</p>
+            </div>
+
+            <!-- Main content -->
+            <div class="content">
+                <p class="opening-text">
+                    You've audited your LTV, martech, tracking, structure, and keywords. Now it's time to put it all together with a bidding and budget strategy that maximizes every dollar. This is where the magic happens — and where most behavioral health centers leave the most money on the table.
+                </p>
+
+                <h2 class="section-title">The Right Bidding Strategy Depends on Your Data</h2>
+
+                <div class="strategy-card">
+                    <div class="strategy-title">Strategy 1: Target CPA (When You Have 30+ Conversions/Month)</div>
+                    <div class="strategy-description">Set your target CPA based on the LTV calculation from Step 1. If your LTV is $87K and your target marketing cost is 10%, set target CPA to $8,700. Google will optimize to hit that target.</div>
+                </div>
+
+                <div class="strategy-card">
+                    <div class="strategy-title">Strategy 2: Maximize Conversions (When You Have 15-30 Conversions/Month)</div>
+                    <div class="strategy-description">Not enough data for Target CPA? Use Maximize Conversions to build up your conversion volume. Once you hit 30+, switch to Target CPA.</div>
+                </div>
+
+                <div class="strategy-card">
+                    <div class="strategy-title">Strategy 3: Target ROAS (Advanced)</div>
+                    <div class="strategy-description">If you're uploading revenue data via offline conversions (Step 4), you can optimize for return on ad spend. This tells Google to prioritize the highest-value patients, not just the most patients.</div>
+                </div>
+
+                <h2 class="section-title">Budget Allocation Framework</h2>
+
+                <div class="allocation-item">
+                    <span class="allocation-label">Branded campaigns (highest ROI)</span>
+                    <span class="allocation-percentage">40%</span>
+                </div>
+                <div class="allocation-item">
+                    <span class="allocation-label">High-intent treatment/condition keywords</span>
+                    <span class="allocation-percentage">35%</span>
+                </div>
+                <div class="allocation-item">
+                    <span class="allocation-label">Mid-funnel condition + help keywords</span>
+                    <span class="allocation-percentage">15%</span>
+                </div>
+                <div class="allocation-item">
+                    <span class="allocation-label">Testing new keywords, audiences, copy</span>
+                    <span class="allocation-percentage">10%</span>
+                </div>
+
+                <!-- Real-world example -->
+                <div class="dark-callout">
+                    <div class="callout-label">Real-World Example</div>
+                    <div class="callout-text">
+                        A behavioral health network was using manual CPC bidding across all campaigns and spending $200K/month. After implementing Target CPA bidding (based on their actual LTV) and reallocating budget using the 40/35/15/10 framework, they <span class="callout-highlight">increased admissions by 52% in 6 months — while reducing overall spend by 8%</span>.
+                    </div>
+                </div>
+
+                <h2 class="section-title">Common Bidding Mistakes to Avoid</h2>
+
+                <div class="card">
+                    <div class="card-number">1</div>
+                    <div class="card-content">
+                        <div class="card-title">Setting target CPA too low</div>
+                        <div class="card-detail">This starves campaigns of traffic and limits scale</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">2</div>
+                    <div class="card-content">
+                        <div class="card-title">Not giving Smart Bidding enough learning time</div>
+                        <div class="card-detail">Google needs 2-4 weeks to optimize properly</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">3</div>
+                    <div class="card-content">
+                        <div class="card-title">Changing bids too frequently</div>
+                        <div class="card-detail">This resets the algorithm and hurts performance</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-number">4</div>
+                    <div class="card-content">
+                        <div class="card-title">Equal budgets across all campaigns</div>
+                        <div class="card-detail">Regardless of performance — this leaves money on the table</div>
+                    </div>
+                </div>
+
+                <!-- Action items -->
+                <div class="action-items-box">
+                    <div class="action-items-title">Your Action Items</div>
+                    <div class="action-item">Review your current bidding strategy for each campaign</div>
+                    <div class="action-item">Calculate your target CPA using LTV from Step 1</div>
+                    <div class="action-item">Audit budget allocation — are you investing most where ROI is highest?</div>
+                    <div class="action-item">Let Smart Bidding campaigns run for at least 2-4 weeks before making changes</div>
+                    <div class="action-item">Set up bid adjustments for devices, locations, and time of day based on data</div>
+                </div>
+            </div>
+
+            <!-- CTA section -->
+            <div class="cta-section">
+                <h2 class="cta-heading">Ready for a Complete Google Ads Overhaul?</h2>
+                <p class="cta-text">
+                    You've now seen the 7 steps. Want us to implement all of them for your facility? Let's talk strategy.
+                </p>
+                <a href="https://glasshouseagency.com/contact" class="cta-button">Schedule Your Strategy Call →</a>
+            </div>
+
+            <!-- Coming next -->
+            <div class="coming-next">
+                <div class="coming-next-label">Coming Next</div>
+                <div class="coming-next-text">BONUS: Free Google Ads Audit Checklist</div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <img src="images/glasshouse-mark-light.png" alt="Glasshouse" width="32" height="32" class="footer-logo" style="width:32px;height:32px;display:inline-block;border-radius:4px;">
+                <div class="footer-company">Glasshouse Agency</div>
+                <div class="footer-text">
+                    Behavioral health marketing experts<br>
+                    helping treatment centers grow.
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-text">
+                    <a href="https://glasshouseagency.com" class="footer-link">glasshouseagency.com</a>
+                </div>
+                <div class="unsubscribe">
+                    <a href="#">Unsubscribe</a> | <a href="#">Manage preferences</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

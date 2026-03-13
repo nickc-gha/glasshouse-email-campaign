@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Ads Audit Series: Email 5 - Account Structure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Aileron:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Aileron', 'Raleway', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .email-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        /* Top Teal Accent Bar */
+        .accent-bar {
+            height: 4px;
+            background-color: #5BBFA7;
+        }
+        /* Header Section */
+        .header {
+            padding: 24px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .logo {
+            width: 40px;
+            height: 40px;
+            display: block;
+        }
+        .logo svg {
+            width: 100%;
+            height: 100%;
+        }
+        .header-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #5BBFA7;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        /* Progress Bar Section */
+        .progress-section {
+            padding: 20px 30px;
+            background-color: #f9f9f9;
+        }
+        .progress-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #202732;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        .progress-bar {
+            display: flex;
+            gap: 6px;
+        }
+        .progress-segment {
+            flex: 1;
+            height: 6px;
+            background-color: #e0e0e0;
+            border-radius: 3px;
+        }
+        .progress-segment.active {
+            background-color: #5BBFA7;
+        }
+        /* Hero Section */
+        .hero {
+            background-color: #202732;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .step-badge {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: #202732;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        .hero-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        .hero-subtitle {
+            font-size: 16px;
+            font-weight: 400;
+            color: #d0d0d0;
+            line-height: 1.5;
+        }
+        /* Body Content */
+        .content {
+            padding: 40px 30px;
+        }
+        .content-section {
+            margin-bottom: 32px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #202732;
+            margin-bottom: 16px;
+        }
+        .section-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        /* Numbered Cards */
+        .cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .card {
+            border-left: 4px solid #5BBFA7;
+            padding: 20px;
+            background-color: #f9f9f9;
+            position: relative;
+            padding-left: 50px;
+        }
+        .card-number {
+            position: absolute;
+            left: 16px;
+            top: 16px;
+            width: 24px;
+            height: 24px;
+            background-color: #5BBFA7;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .card-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #202732;
+            margin-bottom: 8px;
+        }
+        .card-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+        .card-text ul {
+            margin: 12px 0 0 20px;
+            padding: 0;
+        }
+        .card-text li {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 6px;
+        }
+        /* Real-World Example Box */
+        .example-box {
+            background-color: #202732;
+            color: white;
+            padding: 24px;
+            border-radius: 4px;
+            margin: 32px 0;
+            border-left: 4px solid #5BBFA7;
+        }
+        .example-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #5BBFA7;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .example-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #e0e0e0;
+            font-style: italic;
+        }
+        /* Action Items Box */
+        .action-box {
+            background-color: #E8F8F5;
+            border-left: 4px solid #5BBFA7;
+            padding: 24px;
+            margin: 32px 0;
+            border-radius: 4px;
+        }
+        .action-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #5BBFA7;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        .action-item {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #202732;
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .action-item:last-child {
+            margin-bottom: 0;
+        }
+        .action-item:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #5BBFA7;
+            font-weight: 700;
+        }
+        /* CTA Section */
+        .cta-section {
+            padding: 40px 30px;
+            text-align: center;
+            background-color: #f9f9f9;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .cta-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #202732;
+            margin-bottom: 12px;
+        }
+        .cta-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 24px;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #5BBFA7;
+            color: white;
+            padding: 14px 32px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        .cta-button:hover {
+            background-color: #4a9f8f;
+        }
+        /* Coming Next Section */
+        .coming-next {
+            padding: 32px 30px;
+            background-color: #202732;
+            color: white;
+            border-top: 1px solid #333;
+        }
+        .coming-next-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #5BBFA7;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .coming-next-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            line-height: 1.4;
+        }
+        /* Footer */
+        .footer {
+            background-color: #202732;
+            color: #999;
+            padding: 24px 30px;
+            border-top: 1px solid #333;
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        .footer-logo {
+            width: 32px;
+            height: 32px;
+            display: inline-block;
+        }
+        .footer-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+        .footer-info {
+            margin-bottom: 12px;
+        }
+        .footer-info p {
+            margin: 4px 0;
+        }
+        .footer-links {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #333;
+        }
+        .footer-links a {
+            color: #5BBFA7;
+            text-decoration: none;
+            margin: 0 12px;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header {
+                padding: 16px 20px;
+            }
+            .progress-section {
+                padding: 16px 20px;
+            }
+            .hero {
+                padding: 32px 20px;
+            }
+            .hero-title {
+                font-size: 24px;
+            }
+            .hero-subtitle {
+                font-size: 14px;
+            }
+            .content {
+                padding: 24px 20px;
+            }
+            .cta-section {
+                padding: 24px 20px;
+            }
+            .coming-next {
+                padding: 24px 20px;
+            }
+            .footer {
+                padding: 20px 20px;
+            }
+            .card {
+                padding: 16px;
+                padding-left: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Accent Bar -->
+        <div class="accent-bar"></div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <img src="images/glasshouse-mark-dark.png" alt="Glasshouse" width="40" height="40" style="width:40px;height:40px;display:block;">
+            </div>
+            <div class="header-title">Google Ads Audit Series</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-label">Step 5 of 7</div>
+            <div class="progress-bar">
+                <div class="progress-segment active"></div>
+                <div class="progress-segment active"></div>
+                <div class="progress-segment active"></div>
+                <div class="progress-segment active"></div>
+                <div class="progress-segment active"></div>
+                <div class="progress-segment"></div>
+                <div class="progress-segment"></div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="step-badge">Step 5</div>
+            <h1 class="hero-title">Account Structure & Campaign Organization</h1>
+            <p class="hero-subtitle">Your Google Ads account structure is the blueprint for everything. A messy account bleeds budget, confuses algorithms, and makes optimization nearly impossible. A well-structured account lets you control spend, isolate performance, and scale what works.</p>
+        </div>
+
+        <!-- Body Content -->
+        <div class="content">
+            <!-- The Ideal Behavioral Health Account Structure -->
+            <div class="content-section">
+                <h2 class="section-title">The Ideal Behavioral Health Account Structure</h2>
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="card-number">1</div>
+                        <div class="card-title">Branded Campaigns</div>
+                        <div class="card-text">Your facility name + variations. These should be separate to protect your brand from competitors bidding on your name. Typically lowest CPA and highest conversion rate.</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-number">2</div>
+                        <div class="card-title">Service-Specific Campaigns</div>
+                        <div class="card-text">Separate campaigns for each treatment type: "residential treatment," "PHP program," "IOP near me," "detox center," etc. This lets you set different budgets and bids per service line.</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-number">3</div>
+                        <div class="card-title">Condition-Specific Campaigns</div>
+                        <div class="card-text">Target by condition: "alcohol rehab," "drug addiction treatment," "dual diagnosis," "mental health treatment." These capture people searching by their specific need.</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-number">4</div>
+                        <div class="card-title">Geographic Campaigns</div>
+                        <div class="card-text">If you serve multiple metros or states, separate campaigns by location. A patient in Atlanta searching for treatment has different value than one searching from out-of-state.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Structural Mistakes -->
+            <div class="content-section">
+                <h2 class="section-title">Common Structural Mistakes</h2>
+                <div class="card" style="border-left-color: #d32f2f; margin-top: 20px;">
+                    <div class="card-number" style="background-color: #d32f2f;">✕</div>
+                    <div class="card-text">
+                        <ul>
+                            <li><strong>Everything in one campaign</strong> — Can't control budget by intent</li>
+                            <li><strong>Too many ad groups with overlapping keywords</strong> — Internal competition</li>
+                            <li><strong>No negative keyword strategy</strong> — Wasting spend on irrelevant searches</li>
+                            <li><strong>Mixing search and display</strong> — Same campaign dilutes performance tracking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-World Example -->
+            <div class="example-box">
+                <div class="example-label">Real-World Example</div>
+                <div class="example-text">"A multi-location treatment center had 47 ad groups in a single campaign. After restructuring into 8 focused campaigns organized by service line and location, their quality scores improved by an average of 2.3 points, CPC dropped 22%, and they gained 35% more impression share on high-intent keywords."</div>
+            </div>
+
+            <!-- Action Items -->
+            <div class="action-box">
+                <div class="action-label">Your Action Items</div>
+                <div class="action-item">Audit your current campaign structure — count campaigns, ad groups, and active keywords</div>
+                <div class="action-item">Separate branded, service-specific, condition-specific, and geographic campaigns</div>
+                <div class="action-item">Review ad group themes — each should have 10-20 tightly themed keywords</div>
+                <div class="action-item">Build a comprehensive negative keyword list to eliminate waste</div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2 class="cta-title">Want an Expert to Restructure Your Account?</h2>
+            <p class="cta-text">Account structure is our bread and butter. We've restructured hundreds of behavioral health Google Ads accounts.</p>
+            <a href="https://glasshouseagency.com/contact" class="cta-button">Get a Structure Audit →</a>
+        </div>
+
+        <!-- Coming Next -->
+        <div class="coming-next">
+            <div class="coming-next-label">Coming Next</div>
+            <div class="coming-next-title">Step 6: Keyword Strategy & Match Types</div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-logo">
+                <img src="images/glasshouse-mark-light.png" alt="Glasshouse" width="40" height="40" style="width:40px;height:40px;display:block;">
+            </div>
+            <div class="footer-info">
+                <p><strong>Glasshouse Agency</strong></p>
+                <p>Behavioral Health Marketing Experts</p>
+                <p><a href="https://glasshouseagency.com" style="color: #5BBFA7; text-decoration: none;">glasshouseagency.com</a></p>
+            </div>
+            <div class="footer-links">
+                <a href="https://glasshouseagency.com/contact">Contact</a>
+                <a href="#">Unsubscribe</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
